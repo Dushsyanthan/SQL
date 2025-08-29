@@ -1,0 +1,10 @@
+create database EMP;
+use EMP;
+create table emp(emp_id int primary key auto_increment,emp_name varChar(50) not null,age int,email varchar(100) unique,department varchar(50) default 'GENERAL');
+insert into emp (emp_name,age,email,department)values ("Dushy",21,'dushy@',"IT");
+select * from emp;
+alter table emp add column exp varchar(7) after emp_name;
+set sql_safe_updates=0;
+update emp set department ="Finanace" where emp_id=2;
+drop table emp;
+drop database emp;

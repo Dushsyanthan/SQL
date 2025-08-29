@@ -1,0 +1,17 @@
+use employeemanagement;
+show tables;
+select *  from emp;
+select *  from dept;
+select t1.ename as "Employee Name" ,t2.ename as "Manager Name" from emp as t1 join emp as t2  on t1.mgr=t2.empno;
+select t1.ename,t1.sal,t2.ename,t2.sal from emp as t1 join emp as t2 on t1.mgr=t2.empno and t1.sal>t2.sal;
+select t1.ename,t1.sal*12,t2.ename,t2.sal from emp as t1 join emp as t2 on t1.mgr=t2.empno and t1.sal*12>10000 and t2.ename like '%a%';
+select t1.ename,t2.ename from emp as t1 join emp as t2 on t1.mgr=t2.empno and t1.JOB='clerk'; 
+select t1.ename,t2.ename from emp as t1 join emp as t2 on t1.mgr=t2.empno and (t2.DEPTNO=10 or t2.DEPTNO=30);
+select t1.ename,t1.sal,t2.ename,t2.sal as managerSalary from emp as t1 join emp as t2 on t1.mgr=t2.empno and (t1.sal>2300 and t2.sal>2300);
+select t1.ename,t2.hiredate from emp as t1 join emp as t2 on t1.mgr=t2.empno and t1.HIREDATE>1982;
+select t1.ename,t2.comm from emp as t1 join emp as t2 on t1.mgr=t2.empno and t1.job='salesman' and t2.DEPTNO=30;
+select t1.ename as "Employee name",t2.ename as "Manager name" from emp as t1 join emp as t2 on t1.MGR=t2.EMPNO and t1.sal>t2.sal;
+select t1.ename,t1.hiredate,t2.ename as "Manager Name",t2.hiredate from emp as t1 join emp as t2 on t1.mgr=t2.empno and t1.HIREDATE<t2.HIREDATE;
+select t1.ename as "Employee name",t2.ename as "Manager name" from emp as t1 join emp as t2 on t1.MGR=t2.EMPNO and t1.job=t2.job ;
+select t1.ename as "Employee name",t2.ename as "Manager name" from emp as t1 join emp as t2 on t1.MGR=t2.EMPNO and t2.job='Manager' ;
+select t1.ename as "Employee name",t1.sal*12,t2.ename as "Manager name",t2.sal*12 from emp as t1 join emp as t2 on t1.MGR=t2.EMPNO and (t1.job=10 or t1.JOB=30) and t2.sal>t1.sal ;
